@@ -5,22 +5,38 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.image-container {
+  --x-movement: -70px;
+  --y-movement: -30px;
+}
+
+.image-container::before,
+.image-container::after {
+  content: "";
+  background-color: #ffffff;
+  height: 100px;
+  position: absolute;
+  border-radius: 50%;
+}
+
+.image-container::before {
+  inset: var(--y-movement) var(--x-movement) 0;
+}
+.image-container::after {
+  inset: 0 var(--x-movement) var(--y-movement);
+  top: unset;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }
